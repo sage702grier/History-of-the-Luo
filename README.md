@@ -1,83 +1,73 @@
 # The Luo Odyssey
 
-An interactive cultural experience exploring Luo migration narratives, music and philosophy. The project is designed as a digital starting point for learning and cultural preservation, not as a definitive historical authority.
+**Interactive cultural and historical experience | Luo heritage | React, TypeScript and Vite**
 
-## Experience
+The Luo Odyssey is an interactive digital experience exploring Luo history, cultural memory, music and language. The current application includes a visual narrative, a music timeline, map-led storytelling and AI-assisted image generation.
 
-- **Migration journey:** a visual introduction to commonly told accounts of Luo movement from the Upper Nile region through northern Uganda towards the Lake Victoria basin.
-- **Music evolution:** a short timeline connecting older nyatiti traditions, the growth of benga and contemporary Luo-influenced music.
-- **Luo philosophy:** a carousel of Dholuo expressions and English interpretations.
-
-The migration dates and route currently shown are an introductory narrative. They should be treated as approximate and interpreted alongside oral histories, linguistic research and published scholarship; migration histories are complex and not reducible to a single uncontested timeline. Proverbs and translations should be reviewed with fluent Dholuo speakers before being presented as authoritative.
-
-## Technology
-
-- React 19 and TypeScript
-- Vite
-- Framer Motion
-- Google GenAI image generation for the music timeline
+> **Editorial and technical status:** This is a developing cultural experience, not an authoritative history. Oral traditions, scholarly interpretations and archival evidence should be labelled distinctly. Dholuo wording, translations, names and cultural interpretations require review by fluent speakers and knowledgeable community contributors.
 
 ## Run locally
 
-**Requirements:** Node.js 20 or later and npm.
+Prerequisites: Node.js and npm.
 
-1. Install dependencies:
+```bash
+npm install
+npm run dev
+```
 
-   ```bash
-   npm install
-   ```
-
-2. Create `.env.local` in the project root:
-
-   ```env
-   GEMINI_API_KEY=your_api_key
-   ```
-
-3. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-4. Open the local URL printed by Vite (the project defaults to port 3000).
-
-To create a production build:
+Build the production bundle:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## API-key and deployment note
+## AI image generation and secret handling
 
-The current Vite configuration injects the Gemini key into the browser bundle so the image-generation calls can run from the client. A browser-visible key is not a secret. For public deployment, use a server-side endpoint or a managed proxy, apply API restrictions and quotas, and never commit `.env.local` or a real key.
+The current client code initialises the Google GenAI SDK in the browser using `process.env.API_KEY`. A browser-delivered application cannot keep a private API key secret. Do not place a production API key in client-side environment variables or commit `.env.local`.
 
-If image generation is unavailable, the cultural timeline should still remain usable. A future improvement is to add locally hosted, rights-cleared images and a graceful fallback state.
+Before enabling AI generation in a public deployment:
 
-## Research and editorial standards
+1. Move Gemini requests to a server-side API route or trusted backend.
+2. Store the API key only in the hosting platform's server-side secret manager.
+3. Validate requests, restrict allowed models and response sizes, and apply rate limits.
+4. Add abuse monitoring, cost controls and appropriate content safeguards.
+5. Provide a graceful static-image fallback when generation is unavailable.
 
-This is a living cultural project. Before expanding the historical content:
+Until that work is complete, treat AI generation as a local development feature and do not deploy with a real secret embedded in the browser bundle.
 
-- distinguish oral tradition, scholarly interpretation and documented archival evidence;
-- cite the source, author, publication date and page or section for historical claims;
-- identify uncertainty and competing interpretations rather than presenting one migration chronology as settled fact;
-- obtain permission and attribution for contributed photographs, recordings, songs and oral histories;
-- review Dholuo spelling, idiom and translation with knowledgeable speakers and community contributors.
+## Cultural and editorial standards
 
-## Roadmap
+- Separate oral tradition, scholarly interpretation and documented archival evidence.
+- Attribute sources and provide dates, authors and links where available.
+- Avoid presenting one clan, region, family or narrative as representative of all Luo communities.
+- Review Dholuo spelling, tone, idiom and translation with fluent speakers.
+- Obtain consent and give attribution for community-contributed stories, photographs, music and recordings.
+- Treat sacred, sensitive or restricted knowledge with appropriate care.
+- Make corrections visible through a documented editorial review process.
 
-- [ ] Add a bibliography and source notes for the migration narrative.
-- [ ] Review every proverb and translation with Dholuo speakers.
-- [ ] Add an interactive map with clearly labelled approximate routes and uncertainty.
-- [ ] Add artist biographies and properly attributed music references.
-- [ ] Replace or supplement generated imagery with rights-cleared cultural material.
-- [ ] Add automated build and type-check workflows.
+## Quality and accessibility roadmap
 
-## Related work
+| Priority | Work package | Acceptance evidence |
+| --- | --- | --- |
+| P0 | Secure AI architecture | No API secrets in built client assets; server-side key storage and rate limits |
+| P0 | Reproducible build | Dependency lockfile, supported Node version and successful CI build |
+| P1 | Historical source register | Claim-level citations and source-type labels |
+| P1 | Dholuo editorial review | Fluent-speaker review log and corrected terminology |
+| P1 | Accessibility | Keyboard navigation, semantic headings, contrast and reduced-motion support |
+| P2 | Community contribution model | Consent, attribution, moderation and correction workflow |
+| P2 | Performance | Image optimisation, lazy loading and graceful low-bandwidth fallback |
 
-- [Portfolio](https://github.com/sage702grier/Portfolio)
-- [History and cultural projects](https://github.com/sage702grier/History-of-the-Luo)
+## Contributing
 
-## Licence and contributions
+For factual corrections, include the affected section, proposed correction, source or community context, and any preferred attribution. For technical issues, include reproduction steps, browser/runtime version and expected versus observed behaviour.
 
-Please check the repository licence before reusing content or media. Contributions that improve historical sourcing, Dholuo accuracy, accessibility and cultural representation are especially welcome. Open an issue before making substantial changes.
+## Licence and media
+
+Review each image, recording, map and third-party asset for its own copyright and licence before redistribution. Do not assume that cultural material is free to reuse merely because it is publicly accessible.
+
+## Project links
+
+[GitHub repository](https://github.com/sage702grier/History-of-the-Luo) · [AI Studio prototype](https://ai.studio/apps/drive/1MuJV5BDZ5KmsQPVzGbVIsXZka5oN2pQm)
+
+**Author:** Lnnx Chng
